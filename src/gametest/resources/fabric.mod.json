@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "worldvault-gametest",
+  "version": "1.0.0",
+  "name": "Worldvault game tests",
+  "environment": "*",
+  "entrypoints": {"fabric-gametest": ["dev.luke.WorldvaultGameTests"]},
+  "depends": {"worldvault": "*"}
+}

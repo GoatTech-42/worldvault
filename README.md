@@ -23,6 +23,8 @@ Double chests: you can store into two paired chest blocks (both halves must be e
 
 Run `gradle test` to check the codecs, locator index, and real Minecraft chest serialization. The chest test writes file bytes into written-book items, saves the chest to compressed NBT with the game's own serializer, loads a new chest from that file, and checks every restored byte. Fixtures cover empty files, book-boundary sizes, 8 KB, and 54 KB. Other cases check reordered slots, missing books, foreign items, occupied chests, and files that exceed one chest. All tests run without starting a server or touching an existing world.
 
+Run `gradle runGametest` for the headless game tests (`src/gametest`). They start a real Fabric server level with no player and place real chests in it. Through the same world lookups the commands use (`VaultTargets` and `VaultService`), they store and restore files across single chests, double chests and a mix. They also check that an occupied chest and a chest in an unloaded chunk are refused without writing anything, that a restore fails cleanly when a chest is gone or a book was taken out, and that a range scan lists a double chest once. They do not cover a live player, the commands themselves, client sync, creative mode, LAN, or chunks loading and unloading. The first run downloads Minecraft and needs network access.
+
 The September 26 disposable-server smoke test also exercised store/list/restore, survival book cost, double-chest rejection, and output overwrite protection. That test used a temporary build with the singleplayer gate relaxed. The shipped mod keeps the gate; an integrated singleplayer-client playtest is still a separate check.
 
 ## Multi-chest vaults (v2)

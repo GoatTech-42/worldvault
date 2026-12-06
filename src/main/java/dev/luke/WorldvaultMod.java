@@ -172,7 +172,7 @@ public final class WorldvaultMod implements ModInitializer {
         }
     }
 
-    private static VaultTargets.WorldAccess access(ServerLevel level) {
+    static VaultTargets.WorldAccess access(ServerLevel level) {
         return new VaultTargets.WorldAccess() {
             @Override public String dimension() { return level.dimension().identifier().toString(); }
             @Override public boolean isLoaded(BlockPos pos) { return level.hasChunkAt(pos); }
