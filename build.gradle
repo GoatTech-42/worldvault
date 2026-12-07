@@ -24,3 +24,14 @@ processResources {
 dependencies { testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4' }
 test { useJUnitPlatform() }
 dependencies { testRuntimeOnly 'org.junit.platform:junit-platform-launcher' }
+
+// Headless game tests: a real server level with real chest blocks, run with `gradle runGametest`.
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'worldvault-gametest'
+        enableGameTests = true
+        enableClientGameTests = false
+        eula = true
+    }
+}
